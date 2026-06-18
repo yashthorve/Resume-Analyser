@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "title": "Frontend Developer (React)",
+    "company": "TechFlow India",
+    "description": "We need a React.js expert with 1-2 years of experience. Must know Redux, Tailwind CSS, and how to connect APIs. Bonus if you have a portfolio with modern UI designs."
+  },
+  { 
+    "id": 2,
+    "title": "Backend Engineer (Node.js)",
+    "company": "ServerSide Systems",
+    "description": "Looking for a backend developer to build scalable APIs using Node.js, Express, and MongoDB. You should understand database schema design, JWT authentication, and REST API standards."
+  },
+  {
+    "id": 3,
+    "title": "Data Analyst Intern",
+    "company": "DataCrush Analytics",
+    "description": "Entry-level role for someone who loves numbers. Must know Python (Pandas, NumPy), SQL, and data visualization tools like Tableau or Matplotlib. Machine Learning knowledge is a plus."
+  },
+  {
+      "id": 4,
+      "title": "Full Stack Developer",
+      "company": "Startup Hub",
+      "description": "The perfect generalist role. You need to know both React for the frontend and Node/Express for the backend. We want someone who has built full-stack MERN applications from scratch."
+  }
+]

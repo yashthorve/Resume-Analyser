@@ -1,0 +1,202 @@
+/* --- 1. THE FOUNDATION --- */
+:root {
+  --bg-dark: #121212; /* Deep charcoal background */
+  --glass-white: rgba(255, 255, 255, 0.05); /* 5% transparent white for glass effect */
+  --neon-blue: #00c9ff; /* Main accent color */
+  --neon-green: #92FE9D; /* Success color */
+  --neon-red: #FF4B4B; /* Error/Roast color */
+  --text-main: #FFFFFF; /* Main text color */
+  --text-secondary: #AAAAAA; /* Subtitle text color */
+}
+
+body {
+  /* OLD: background-color: var(--bg-dark); */
+  
+  /* NEW: A spotlight effect */
+  background: radial-gradient(circle at 50% 10%, #1a1a2e 0%, #000000 100%); 
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  overflow-x: hidden; /* Prevents side scrolling */
+}
+
+/* --- 2. THE NAVBAR --- */
+.navbar {
+  position: fixed; /* Sticks navbar to top of screen */
+  top: 0; /* Aligns to very top */
+  left: 0; /* Aligns to very left */
+  width: 100%; /* Spans full width */
+  padding: 15px 40px; /* Inner spacing */
+  background: rgba(18, 18, 18, 0.8); /* Semi-transparent black background */
+  backdrop-filter: blur(10px); /* THE MAGIC: Blurs content behind navbar */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Faint bottom border */
+  display: flex; /* Enables Flexbox layout */
+  justify-content: space-between; /* Pushes Logo left and Links right */
+  align-items: center; /* Vertically centers items */
+  z-index: 1000; /* Ensures navbar floats above everything else */
+  box-sizing: border-box; /* Includes padding in width calculation */
+}
+
+.logo {
+  font-size: 1.5rem; /* Large logo text */
+  font-weight: bold; /* Bold logo text */
+  background: linear-gradient(90deg, var(--neon-blue), var(--neon-green)); /* Gradient color */
+  -webkit-background-clip: text; /* Clips background to text shape (Chrome/Safari) */
+  -webkit-text-fill-color: transparent; /* Makes text transparent to show gradient */
+}
+
+.nav-links {
+  display: flex; /* Aligns links in a row */
+  gap: 20px; /* Space between links */
+}
+
+.nav-item {
+  cursor: pointer; /* Changes mouse to hand icon */
+  color: var(--text-secondary); /* Gray text by default */
+  font-weight: 500; /* Medium weight */
+  transition: color 0.3s ease; /* Smooth color change on hover */
+}
+
+/* Styles for Hover state OR Active state */
+.nav-item:hover, .nav-item.active {
+  color: var(--neon-blue); /* Turns blue */
+  text-shadow: 0 0 10px rgba(0, 201, 255, 0.5); /* Adds glowing effect */
+}
+
+/* --- 3. APP CONTAINER --- */
+/* --- 3. APP CONTAINER (The Fix) --- */
+.app-container {
+  padding-top: 120px; /* Space for Navbar */
+  width: 100%;        /* Force full width */
+  min-height: 100vh;  /* Force full height */
+  display: flex;      /* Turn on Flexbox Layout */
+  flex-direction: column; /* Stack items vertically (Top to Bottom) */
+  align-items: center;    /* FORCE CENTER HORIZONTALLY */
+  box-sizing: border-box; /* Fix padding math */
+  overflow-x: hidden; /* Stop side scrolling */
+}
+/* --- 4. HERO SECTION (The Text) --- */
+.hero-section {
+  margin-bottom: 30px; /* Space below header */
+}
+
+.hero-section h1 {
+  font-size: 2.5rem; /* Very large heading */
+  margin-bottom: 10px; /* Space below heading */
+  background: linear-gradient(90deg, #ffffff, var(--text-secondary)); /* White-to-gray gradient */
+  -webkit-background-clip: text; /* Clip background to text */
+  -webkit-text-fill-color: transparent; /* Transparent text */
+}
+
+.hero-section p {
+  color: var(--text-secondary); /* Gray subtitle */
+  font-size: 1.1rem; /* Slightly larger reading text */
+}
+
+/* --- 5. THE GLASS CARD (The Main Box) --- */
+.glass-card {
+  /* OLD: background: var(--glass-white); */
+  
+  /* NEW: Gradient Glass */
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+  backdrop-filter: blur(20px); /* Blurriness x2 */
+  border: 1px solid rgba(255, 255, 255, 0.15); /* Slightly brighter border */
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.5); /* Deeper shadow */
+  
+  /* Layout fixes */
+  border-radius: 20px;
+  padding: 40px;
+  width: 90%;
+  max-width: 700px; /* Make it slightly wider */
+  margin-bottom: 30px; /* Space between multiple cards */
+}
+
+/* --- 6. UPLOAD ZONE --- */
+.upload-zone {
+  border: 2px dashed rgba(255, 255, 255, 0.2); /* Dashed border */
+  border-radius: 12px; /* Rounded corners */
+  padding: 30px; /* Generous padding */
+  margin: 20px 0; /* Vertical spacing */
+  text-align: center; /* Center content */
+  transition: all 0.3s ease; /* Smooth hover animation */
+  cursor: pointer; /* Hand cursor */
+}
+
+.upload-zone:hover {
+  border-color: var(--neon-blue); /* Blue border on hover */
+  background: rgba(0, 201, 255, 0.05); /* Faint blue background fill */
+}
+
+/* Style the file input text */
+input[type="file"] {
+  color: var(--text-secondary); /* Gray text */
+}
+
+/* --- 7. INPUT AREAS --- */
+.jd-area textarea {
+  width: 100%; /* Full width */
+  background: rgba(0, 0, 0, 0.3); /* Dark background */
+  border: 1px solid rgba(255, 255, 255, 0.1); /* Thin border */
+  color: white; /* White typing text */
+  padding: 15px; /* Inner padding */
+  border-radius: 10px; /* Rounded corners */
+  font-family: inherit; /* Inherit font */
+  resize: vertical; /* Allow vertical resizing */
+  box-sizing: border-box; /* Include padding in width */
+}
+
+.jd-area textarea:focus {
+  outline: none; /* Remove default outline */
+  border-color: var(--neon-blue); /* Blue border on focus */
+}
+
+/* --- 8. NEON BUTTON --- */
+.neon-button {
+  background: linear-gradient(90deg, var(--neon-blue), #007BFF); /* Blue gradient */
+  color: white; /* White text */
+  border: none; /* No border */
+  padding: 14px 30px; /* Large clickable area */
+  font-size: 1.1rem; /* readable text */
+  font-weight: bold; /* Bold text */
+  border-radius: 50px; /* Pill shape */
+  cursor: pointer; /* Hand cursor */
+  transition: transform 0.2s, box-shadow 0.2s; /* Click animation */
+  width: 100%; /* Full width */
+  margin-top: 10px; /* Top spacing */
+}
+
+.neon-button:hover {
+  transform: scale(1.02); /* Slight grow on hover */
+  box-shadow: 0 0 20px rgba(0, 201, 255, 0.4); /* Glow effect */
+}
+
+.neon-button:disabled {
+  background: #444; /* Gray out when disabled */
+  cursor: not-allowed; /* Stop sign cursor */
+  box-shadow: none; /* Remove glow */
+}
+
+
+.loader-container{
+  display:flex;
+  justify-content: center;
+  margin:20px 0;
+}
+
+
+.loader{
+  width: 40px;
+  height: 40px;
+  border:4px solid rgba(255, 255, 255, 0.1);
+  border-top: 4px solid var(--neon-blue);
+  border-radius:50%;
+ animation: spin 1s linear infinite;
+}
+
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }   
+  100% { transform: rotate(360deg); } 
+}
